@@ -1,0 +1,49 @@
+---
+// src/components/Footer.astro
+---
+
+<footer class="bg-purple-900 text-white py-16">
+  <div class="container mx-auto px-6">
+    
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-center">
+      
+      <div class="flex justify-center md:justify-start">
+        <a href="/" class="hover:opacity-80 transition-opacity">
+          <img src="/logo-blanco.png" alt="Logo Footer" class="h-16 w-auto object-contain" />
+        </a>
+      </div>
+
+      <div class="flex flex-col items-center md:items-start border-y md:border-y-0 md:border-l border-purple-700/50 py-6 md:py-0 md:pl-8">
+        <p class="text-purple-100 text-sm leading-relaxed text-center md:text-left">
+          Expertos en Publicidad, Marketing Digital y desarrollo web de alto rendimiento.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center justify-center border-b md:border-b-0 md:border-l border-purple-700/50 py-6 md:py-0 md:px-8">
+        <h2 class="text-md font-medium italic text-center text-purple-200">
+          "Innovación constante para marcas que buscan el futuro."
+        </h2>
+        <p class="text-[10px] mt-3 uppercase tracking-widest text-purple-400">
+          © 2026 Mi Agencia
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center md:items-end space-y-3 border-purple-700/50 md:border-l md:pl-8 py-6 md:py-0">
+        <span class="text-[10px] font-bold text-purple-300 mb-1 uppercase tracking-tighter">Conecta:</span>
+        
+        <div class="flex flex-col space-y-4">
+          <a href="#" class="hover:scale-110 transition-transform">
+            <img src="/btn-instagram.png" alt="Instagram" class="h-8 w-auto" />
+          </a>
+          <a href="#" class="hover:scale-110 transition-transform">
+            <img src="/btn-facebook.png" alt="Facebook" class="h-8 w-auto" />
+          </a>
+          <a href="#" class="hover:scale-110 transition-transform">
+            <img src="/btn-linkedin.png" alt="LinkedIn" class="h-8 w-auto" />
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,77 @@
+---
+// src/components/Navbar.astro
+---
+
+<nav class="fixed top-0 left-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 h-20">
+  <div class="container mx-auto h-full px-6 flex justify-between items-center">
+    
+    <a href="/" class="flex items-center z-50">
+      <img src="/images/LOGO.webp" alt="Logo" class="h-20 w-auto" />
+    </a>
+
+    <div class="hidden lg:flex items-center space-x-6">
+      <a href="/nosotros" class="nav-link">Nosotros</a>
+      <a href="/publicidad" class="nav-link">Publicidad</a>
+      <a href="/marketing" class="nav-link">Marketing Digital</a>
+      <a href="/contacto" class="nav-link">Contacto</a>
+      <a href="/blog" class="nav-link">Blog</a>
+    </div>
+
+    <button id="menu-btn" class="lg:hidden flex flex-col justify-center items-center w-10 h-10 space-y-1.5 focus:outline-none z-50">
+      <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 line-1"></span>
+      <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 line-2"></span>
+      <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 line-3"></span>
+    </button>
+
+  </div>
+
+  <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-full bg-white flex flex-col items-center justify-center space-y-8 text-2xl font-bold transform translate-x-full transition-transform duration-300 lg:hidden">
+    <a href="/nosotros" class="mobile-link">Nosotros</a>
+    <a href="/publicidad" class="mobile-link">Publicidad</a>
+    <a href="/marketing" class="mobile-link">Marketing Digital</a>
+    <a href="/contacto" class="mobile-link">Contacto</a>
+    <a href="/blog" class="mobile-link">Blog</a>
+  </div>
+</nav>
+
+    <style>
+    /* 1. Importante: Dile a este bloque de CSS dónde está Tailwind */
+    @reference "../styles/global.css";
+
+    .nav-link {
+        /* Ahora sí reconocerá text-gray-700 y el resto */
+        @apply relative text-gray-700 font-medium transition-colors hover:text-purple-700 py-2;
+    }
+
+    .nav-link::after {
+        content: '';
+        @apply absolute left-0 bottom-0 w-0 h-0.5 bg-purple-600 transition-all duration-300;
+    }
+
+    .nav-link:hover::after {
+        @apply w-full;
+    }
+
+    /* Animación hamburguesa */
+    .open-menu .line-1 { transform: rotate(45deg) translate(5px, 5px); }
+    .open-menu .line-2 { opacity: 0; }
+    .open-menu .line-3 { transform: rotate(-45deg) translate(5px, -5px); }
+    </style>
+
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const links = document.querySelectorAll('.mobile-link, .nav-link');
+
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('translate-x-full');
+    btn.classList.toggle('open-menu');
+  });
+
+  links.forEach(link => {
+    link.addEventListener('click', () => {
+      menu?.classList.add('translate-x-full');
+      btn?.classList.remove('open-menu');
+    });
+  });
+</script>
