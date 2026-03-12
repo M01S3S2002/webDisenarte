@@ -4,31 +4,37 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 
-// Definimos un título por defecto para la pestaña del navegador
+// Definimos las propiedades que este Layout puede recibir
 interface Props {
-	title: string;
+    title: string;
+    description: string; // <--- AGREGAMOS ESTO
 }
 
-const { title } = Astro.props;
+// Extraemos AMBOS valores de las propiedades
+const { title, description } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<title>{title}</title>
-	</head>
-	<body class="bg-white text-gray-900">
-		
-		<Navbar />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width" />
+        
+        {/* SEO: Esta es la etiqueta que usa la descripción que pasaste */}
+        <meta name="description" content={description} />
+        
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <title>{title}</title>
+    </head>
+    <body class="bg-white text-gray-900">
+        
+        <Navbar />
 
-		<main class="pt-20 min-h-screen">
-			<slot /> 
-			</main>
+        <main class="pt-20 min-h-screen">
+            <slot /> 
+        </main>
 
-		<Footer />
+        <Footer />
 
-	</body>
+    </body>
 </html>
