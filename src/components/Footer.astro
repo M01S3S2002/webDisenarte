@@ -2,48 +2,109 @@
 // src/components/Footer.astro
 ---
 
-<footer class="bg-purple-900 text-white py-16">
+<footer class="bg-[#5a2484] text-white py-12 border-t border-white/10">
   <div class="container mx-auto px-6">
-    
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 items-center">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 items-start">
       
-      <div class="flex justify-center md:justify-start">
+      <div class="flex flex-col items-center md:items-start">
         <a href="/" class="hover:opacity-80 transition-opacity">
-          <img src="/logo-blanco.png" alt="Logo Footer" class="h-16 w-auto object-contain" />
+          <img src="/images/LOGO-BLANCO.webp" alt="Logo Diseñarte México" class="h-16 w-auto object-contain" />
         </a>
       </div>
 
-      <div class="flex flex-col items-center md:items-start border-y md:border-y-0 md:border-l border-purple-700/50 py-6 md:py-0 md:pl-8">
-        <p class="text-purple-100 text-sm leading-relaxed text-center md:text-left">
-          Expertos en Publicidad, Marketing Digital y desarrollo web de alto rendimiento.
-        </p>
-      </div>
-
-      <div class="flex flex-col items-center justify-center border-b md:border-b-0 md:border-l border-purple-700/50 py-6 md:py-0 md:px-8">
-        <h2 class="text-md font-medium italic text-center text-purple-200">
-          "Innovación constante para marcas que buscan el futuro."
-        </h2>
-        <p class="text-[10px] mt-3 uppercase tracking-widest text-purple-400">
-          © 2026 Mi Agencia
-        </p>
-      </div>
-
-      <div class="flex flex-col items-center md:items-end space-y-3 border-purple-700/50 md:border-l md:pl-8 py-6 md:py-0">
-        <span class="text-[10px] font-bold text-purple-300 mb-1 uppercase tracking-tighter">Conecta:</span>
-        
+      <div class="flex flex-col space-y-6 md:border-l border-white/20 md:pl-10">
         <div class="flex flex-col space-y-4">
-          <a href="#" class="hover:scale-110 transition-transform">
-            <img src="/btn-instagram.png" alt="Instagram" class="h-8 w-auto" />
+          <h3 class="text-lg font-bold tracking-widest uppercase">PUBLICIDAD</h3>
+          
+          <div class="contact-item">
+            <img src="/icons/phone.svg" alt="Teléfono" class="w-5 h-5 opacity-90" />
+            <a href="tel:4272110528" class="hover:text-purple-300 transition-colors">427 211 05 28</a>
+          </div>
+          
+          <div class="contact-item">
+            <img src="/icons/phone.svg" alt="Teléfono" class="w-5 h-5 opacity-90" />
+            <a href="tel:4271004183" class="hover:text-purple-300 transition-colors">427 100 41 83</a>
+          </div>
+          
+          <div class="contact-item">
+            <img src="/icons/email.svg" alt="Email" class="w-5 h-5 opacity-90" />
+            <a href="mailto:ventas@disenartemx.com" class="hover:text-purple-300 transition-colors">ventas@disenartemx.com</a>
+          </div>
+
+          <div class="flex items-start space-x-3 mt-4">
+            <img src="/icons/location.svg" alt="Ubicación" class="w-5 h-5 mt-1 flex-shrink-0 opacity-90" />
+            <p class="text-sm leading-relaxed font-light">
+              Av. Lomas del Pedregoso #371<br />
+              Col. Lomas de San Juan, Sección Campestre.<br />
+              San Juan del Rio, Querétaro.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col space-y-6 md:border-l border-white/20 md:pl-10">
+        <div class="flex flex-col space-y-4">
+          <div class="mb-2">
+            <h3 class="text-lg font-light tracking-widest leading-tight">MARKETING</h3>
+            <h3 class="text-lg font-bold tracking-widest uppercase leading-tight">DIGITAL</h3>
+          </div>
+          
+          <div class="contact-item">
+            <img src="/icons/phone.svg" alt="Teléfono" class="w-5 h-5 opacity-90" />
+            <a href="tel:4273459183" class="hover:text-purple-300 transition-colors">427 345 91 83</a>
+          </div>
+          
+          <div class="contact-item">
+            <img src="/icons/email.svg" alt="Email" class="w-5 h-5 opacity-90" />
+            <a href="mailto:marketing@disenarte-mexico.org" class="hover:text-purple-300 transition-colors">marketing@disenarte-mexico.org</a>
+          </div>
+
+          <div class="flex items-start space-x-3 mt-4">
+            <img src="/icons/location.svg" alt="Ubicación" class="w-5 h-5 mt-1 flex-shrink-0 opacity-90" />
+            <p class="text-sm leading-relaxed font-light">
+              Av. Mármol #5. Col. El Pedregal,<br />
+              San Juan del Río, Querétaro.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-start space-y-6 md:border-l border-white/20 md:pl-10 h-full">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-purple-200">Síguenos</span>
+        
+        <div class="flex flex-col space-y-5 items-start">
+          <a href="https://www.instagram.com/disenarte.mexico/" target="_blank" class="social-btn" aria-label="Instagram">
+            <img src="/icons/ig-white.svg" alt="Instagram" class="w-8 h-8" />
           </a>
-          <a href="#" class="hover:scale-110 transition-transform">
-            <img src="/btn-facebook.png" alt="Facebook" class="h-8 w-auto" />
-          </a>
-          <a href="#" class="hover:scale-110 transition-transform">
-            <img src="/btn-linkedin.png" alt="LinkedIn" class="h-8 w-auto" />
+          <a href="https://www.facebook.com/Disenarte2mil" target="_blank" class="social-btn" aria-label="Facebook">
+            <img src="/icons/fb-white.svg" alt="Facebook" class="w-8 h-8" />
           </a>
         </div>
+        
+        <p class="text-[10px] text-purple-300/50 uppercase tracking-widest mt-auto">
+          © 2026 Diseñarte México
+        </p>
       </div>
 
     </div>
   </div>
 </footer>
+
+<style>
+  @reference "../styles/global.css";
+
+  .contact-item {
+    @apply flex items-center space-x-3 text-sm font-medium;
+  }
+
+  .social-btn {
+    @apply transition-all duration-300 hover:translate-x-1 hover:opacity-80;
+  }
+
+  @media (max-width: 768px) {
+    .container { @apply text-center; }
+    .contact-item, .flex-col { @apply items-center justify-center; }
+    .md\:border-l { @apply border-l-0 border-t pt-8; }
+    .items-start { @apply items-center; }
+  }
+</style>
