@@ -1,21 +1,25 @@
 ---
-// src/components/Navbar.astro
-// NAVBAR PERFECCIONADO PARA DISEÑARTE MÉXICO
+/**
+ * src/components/Navbar.astro
+ * Navegación Principal de Diseñarte México.
+ * Características: Blur adaptativo, logo responsivo y menú móvil de pantalla completa.
+ */
 ---
 
 <nav 
   id="main-nav" 
   class="fixed top-0 left-0 w-full z-[100] bg-white/95 backdrop-blur-md border-b border-gray-100 h-20 shadow-sm transition-all duration-300"
   role="navigation"
-  aria-label="Navegación principal"
+  aria-label="Navegación principal de Diseñarte México"
 >
   <div class="container mx-auto h-full px-6 flex justify-between items-center">
     
-    <a href="/" class="flex items-center z-[110] transition-transform hover:scale-105 active:scale-95" title="Ir al inicio">
+    <a href="/" class="flex items-center z-[110] transition-transform hover:scale-105 active:scale-95" title="Diseñarte México - Inicio">
       <img 
+        id="nav-logo"
         src="/images/LOGO.webp" 
         alt="Logotipo oficial de Diseñarte México" 
-        class="h-16 md:h-20 w-auto object-contain"
+        class="h-14 md:h-16 w-auto object-contain transition-all duration-300"
         loading="eager"
       />
     </a>
@@ -33,7 +37,7 @@
       class="lg:hidden flex flex-col justify-center items-center w-10 h-10 space-y-1.5 focus:outline-none z-[110]"
       aria-expanded="false"
       aria-controls="mobile-menu"
-      aria-label="Abrir menú de navegación"
+      aria-label="Menú principal"
     >
       <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 line-1"></span>
       <span class="w-6 h-0.5 bg-gray-800 transition-all duration-300 line-2"></span>
@@ -58,12 +62,11 @@
 <style>
     @reference "../styles/global.css";
 
-    /* --- ESTILOS NAVEGACIÓN DESKTOP --- */
+    /* ESTILOS ESCRITORIO */
     .nav-link {
-        @apply relative text-gray-700 font-semibold text-sm uppercase tracking-widest transition-colors hover:text-purple-700 py-2;
+        @apply relative text-gray-700 font-semibold text-xs uppercase tracking-widest transition-colors hover:text-purple-700 py-2;
     }
 
-    /* Subrayado animado (Underline) */
     .nav-link::after {
         content: '';
         @apply absolute left-0 bottom-0 w-0 h-0.5 bg-purple-600 transition-all duration-300;
@@ -73,27 +76,23 @@
         @apply w-full;
     }
 
-    /* --- ESTILOS NAVEGACIÓN MÓVIL --- */
+    /* ESTILOS MÓVIL */
     .mobile-link {
-        @apply text-gray-800 transition-colors duration-300;
-    }
-    
-    .mobile-link:hover {
-        @apply text-purple-700;
+        @apply text-gray-800 transition-all duration-300 hover:text-purple-700 hover:scale-110;
     }
 
-    /* --- ANIMACIÓN ICONO HAMBURGUESA --- */
+    /* ANIMACIÓN ICONO HAMBURGUESA */
     .open-menu .line-1 { transform: rotate(45deg) translate(5px, 6px); @apply bg-purple-700; }
     .open-menu .line-2 { opacity: 0; }
     .open-menu .line-3 { transform: rotate(-45deg) translate(5px, -6px); @apply bg-purple-700; }
 
-    /* --- MEJORA VISUAL AL HACER SCROLL --- */
+    /* ESTADO AL HACER SCROLL */
     .nav-scrolled {
-        @apply shadow-md bg-white/100 h-16 border-b-purple-100;
+        @apply shadow-lg bg-white/100 h-16 border-b-purple-200;
     }
     
-    .nav-scrolled img {
-        @apply h-14; /* El logo se reduce un poco al hacer scroll para ahorrar espacio */
+    .nav-scrolled #nav-logo {
+        @apply h-12 md:h-14; /* Reducción de tamaño del logo al bajar */
     }
 </style>
 
@@ -104,36 +103,36 @@
   const body = document.body;
   const links = document.querySelectorAll('.mobile-link, .nav-link');
 
-  // Función para abrir/cerrar menú
+  // Control del Menú Móvil
   const toggleMenu = () => {
-    const isOpen = !menu?.classList.contains('translate-x-full');
+    const isOpening = menu?.classList.contains('translate-x-full');
     
     menu?.classList.toggle('translate-x-full');
     btn?.classList.toggle('open-menu');
-    body.classList.toggle('overflow-hidden'); // Evita scroll con menú abierto
+    body.classList.toggle('overflow-hidden'); 
     
-    // SEO & Accesibilidad
-    btn?.setAttribute('aria-expanded', String(isOpen));
-    menu?.setAttribute('aria-hidden', String(!isOpen));
+    // SEO & Accesibilidad Dinámica
+    btn?.setAttribute('aria-expanded', String(isOpening));
+    menu?.setAttribute('aria-hidden', String(!isOpening));
   };
 
   btn?.addEventListener('click', toggleMenu);
 
-  // Cerrar al clickear cualquier link
+  // Cierre automático al seleccionar un enlace
   links.forEach(link => {
     link.addEventListener('click', () => {
-      menu?.classList.add('translate-x-full');
-      btn?.classList.remove('open-menu');
-      body.classList.remove('overflow-hidden');
+      if (!menu?.classList.contains('translate-x-full')) {
+        toggleMenu();
+      }
     });
   });
 
-  // Lógica de Sombreado y Reducción al Scroll
+  // Efecto visual al hacer Scroll
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
+    if (window.scrollY > 30) {
       nav?.classList.add('nav-scrolled');
     } else {
       nav?.classList.remove('nav-scrolled');
     }
-  });
+  }, { passive: true });
 </script>
