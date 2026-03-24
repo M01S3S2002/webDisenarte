@@ -1,16 +1,18 @@
 ---
 /**
- * DISEÑARTE MÉXICO - INDEX
+ * DISEÑARTE MÉXICO - HOME
+ * ---------------------------------------------------------
+ * Versión Final: Hero con Lava Viscosa de Bordes Nítidos (JS),
+ * Sección de Servicios y Slider Infinito de Clientes.
  */
 
 import Layout from '../layouts/Layout.astro';
 
-
 // Datos SEO
 const seoTitle = "Diseñarte México | Comunicación Visual y Marketing Digital";
-const seoDescription = "Diseño y estrategia al servicio de tu marca. Más de 20 años de experiencia impulsando el sector industrial con soluciones de marketing y publicidad.";
+const seoDescription = "Diseño y estrategia al servicio de tu marca. Más de 20 años de experiencia impulsando el sector industrial con soluciones de marketing.";
 
-// Configuración del Slider de Clientes (Rutas de assets)
+// Assets del Slider
 const images = [
   "src/assets/A.webp", "src/assets/B.webp", "src/assets/C.webp", "src/assets/D.webp", 
   "src/assets/E.webp", "src/assets/F.webp", "src/assets/G.webp", "src/assets/H.webp", 
@@ -19,15 +21,42 @@ const images = [
 ---
 
 <Layout title={seoTitle} description={seoDescription}>
-  <main>
+  <main class="overflow-x-hidden bg-white">
+
+    <div id="loader" class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white transition-opacity duration-700">
+  <div class="relative w-20 h-20">
+    <div class="absolute inset-0 rounded-full border-4 border-t-[#7e22ce] border-r-[#00e5ff] border-b-[#4c1d95] border-l-transparent animate-spin"></div>
+    <div class="absolute inset-4 rounded-full border-4 border-t-[#a855f7] border-r-transparent border-b-[#22d3ee] border-l-transparent animate-spin-reverse"></div>
+  </div>
+  <p class="mt-6 text-sm font-black uppercase tracking-[0.3em] text-gray-400 animate-pulse">
+    Diseñarte México
+  </p>
+</div>
+
+<style>
+  /* Animación para el círculo interno (sentido contrario) */
+  @keyframes spin-reverse {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  .animate-spin-reverse {
+    animation: spin-reverse 1.5s linear infinite;
+  }
+  
+  /* Clase para ocultar el loader con suavidad */
+  .loader-hidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
     
-    {/* =============================================
-        SECCIÓN 1: HERO 
-        ============================================= */}
-    <section class="relative min-h-[90vh] flex items-center justify-center px-4 py-20 bg-white overflow-hidden">
-      <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <section class="relative min-h-[90vh] flex items-center justify-center px-4 py-20 overflow-hidden">
+      
+      <div id="lava-container" class="absolute inset-0 z-0 pointer-events-none overflow-hidden gooey-container opacity-60">
+        </div>
+
+      <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
         
-        {/* Lado Izquierdo: Tipografía Recreada */}
         <div class="flex flex-col items-center lg:items-start">
           <div class="canvas-container">
             <div class="canvas">
@@ -48,22 +77,20 @@ const images = [
             </div>
           </div>
 
-          <div class="mt-8 lg:ml-10 flex flex-col items-center lg:items-start space-y-8">
-            <p class="text-gray-700 text-lg md:text-xl max-w-md font-light leading-relaxed text-center lg:text-left">
+          <div class="mt-8 lg:ml-10 flex flex-col items-center lg:items-start space-y-8 text-center lg:text-left">
+            <p class="text-gray-700 text-lg md:text-xl max-w-md font-light leading-relaxed">
               En <strong>Diseñarte México</strong> potenciamos la comunicación visual industrial con soluciones respaldadas por más de 20 años de experiencia.
             </p>
             <a 
               href="/contacto" 
-              class="inline-block bg-[#7e22ce] hover:bg-[#9333ea] text-white px-16 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-md transform hover:-translate-y-1 uppercase tracking-widest"
+              class="inline-block bg-[#7e22ce] hover:bg-[#9333ea] text-white px-16 py-4 rounded-full font-bold text-lg transition-all duration-300 shadow-lg transform hover:-translate-y-1 uppercase tracking-widest"
             >
               Contáctanos
             </a>
           </div>
         </div>
 
-        {/* Lado Derecho: Video Presentación */}
         <div class="w-full relative lg:mt-0 mt-12">
-          {/* Sombra sutil para que el video no se pierda en el blanco */}
           <div class="relative aspect-video bg-gray-100 rounded-2xl overflow-hidden shadow-2xl border border-gray-100">
             <iframe 
               src="https://www.youtube-nocookie.com/embed/MUztVYnj0-Y" 
@@ -76,11 +103,7 @@ const images = [
       </div>
     </section>
 
-
- {/* =============================================
-        SECCIÓN 2: SERVICIOS (IMÁGENES COMPLETAS)
-        ============================================= */}
-    <section class="bg-white py-24 px-4 font-sans text-[#1a1a1a]">
+    <section class="bg-white py-24 px-4 font-sans text-[#1a1a1a] relative z-20">
       <div class="max-w-7xl mx-auto">
         
         <div class="text-center mb-20">
@@ -92,22 +115,14 @@ const images = [
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-16 lg:gap-24 items-start">
           
-          {/* Bloque 1: Publicidad */}
-          <div class="flex flex-col items-center text-center space-y-8 h-full">
+          <div class="flex flex-col items-center text-center space-y-8 h-full group">
             <div class="w-full aspect-video flex items-center justify-center overflow-hidden">
-              <img 
-                src="src/assets/PUBLICIDAD.webp" 
-                alt="Soluciones publicitarias industriales" 
-                loading="lazy"
-                class="max-w-full max-h-full object-contain transition-transform duration-700 hover:scale-105"
-              />
+              <img src="src/assets/PUBLICIDAD.webp" alt="Publicidad" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
             </div>
-            
             <div class="flex-grow flex flex-col justify-between items-center space-y-8">
-              <p class="text-xl md:text-2xl font-light leading-tight max-w-md min-h-[5rem] flex items-center">
-                <span>Diseñamos soluciones publicitarias integrales que <strong>optimizan la comunicación</strong> de tu marca.</span>
+              <p class="text-xl md:text-2xl font-light leading-tight max-w-md">
+                Diseñamos soluciones publicitarias integrales que <strong>optimizan la comunicación</strong> de tu marca.
               </p>
-              
               <a href="/servicios/publicidad" class="btn-conoce-mas">
                 <div class="plus-box">+</div>
                 <span class="btn-text">conoce más</span>
@@ -115,51 +130,38 @@ const images = [
             </div>
           </div>
 
-          {/* Bloque 2: Marketing */}
-          <div class="flex flex-col items-center text-center space-y-8 h-full">
+          <div class="flex flex-col items-center text-center space-y-8 h-full group">
             <div class="w-full aspect-video flex items-center justify-center overflow-hidden">
-              <img 
-                src="src/assets/MKT.webp" 
-                alt="Estrategias de marketing digital" 
-                loading="lazy"
-                class="max-w-full max-h-full object-contain transition-transform duration-700 hover:scale-105"
-              />
+              <img src="src/assets/MKT.webp" alt="Marketing" class="max-w-full max-h-full object-contain transition-transform duration-700 group-hover:scale-105" />
             </div>
-
             <div class="flex-grow flex flex-col justify-between items-center space-y-8">
-              <p class="text-xl md:text-2xl font-light leading-tight max-w-md min-h-[5rem] flex items-center">
-                <span>Desarrollamos estrategias de marketing digital orientadas a <strong>fortalecer la presencia</strong> de tu marca.</span>
+              <p class="text-xl md:text-2xl font-light leading-tight max-w-md">
+                Desarrollamos estrategias de marketing digital orientadas a <strong>fortalecer la presencia</strong> de tu marca.
               </p>
-              
               <a href="/servicios/marketing" class="btn-conoce-mas">
                 <div class="plus-box">+</div>
                 <span class="btn-text">conoce más</span>
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
-    {/* =============================================
-        SECCIÓN 3: SLIDER INFINITO DE CLIENTES
-        ============================================= */}
-    <section class="bg-white pb-24 overflow-hidden">
-      <div class="relative flex border-y border-gray-100 py-8">
-        <div class="flex animate-marquee whitespace-nowrap">
+    <section class="bg-white pb-32 overflow-hidden relative z-20">
+      <div class="relative flex border-y border-gray-100 py-12 bg-gray-50/50">
+        <div class="flex animate-marquee whitespace-nowrap items-center">
           {[...images, ...images].map((src) => (
-            <div class="mx-12 w-32 md:w-48 flex-shrink-0 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500 flex items-center justify-center">
-              <img src={src} alt="Cliente Diseñarte México" loading="lazy" class="max-w-full h-auto" />
+            <div class="mx-12 w-32 md:w-48 flex-shrink-0 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+              <img src={src} alt="Cliente Diseñarte" loading="lazy" class="max-w-full h-auto" />
             </div>
           ))}
         </div>
       </div>
-
       <div class="max-w-4xl mx-auto text-center px-4 mt-20">
-        <h3 class="text-2xl md:text-4xl font-light text-gray-400 leading-tight italic">
-          Conviértete en una de las empresas que <br />
-          <span class="font-black text-[#1a1a1a] uppercase not-italic tracking-tighter">han maximizado su impacto y crecimiento.</span>
+        <h3 class="text-2xl md:text-4xl font-light text-gray-400 italic">
+          Conviértete en una de las empresas que han <br />
+          <span class="font-black text-[#1a1a1a] uppercase not-italic tracking-tighter">maximizado su impacto visual.</span>
         </h3>
       </div>
     </section>
@@ -170,72 +172,123 @@ const images = [
 <style is:global>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;900&display=swap');
 
-  :root {
-      --purple: #7e22ce;
-      --font-main: 'Inter', sans-serif;
-      --zoom: 5.5rem; 
+  :root { 
+    --purple-main: #7e22ce; 
+    --zoom: 5.5rem; 
   }
 
-  /* --- ANIMACIONES --- */
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
+  /* --- LAVA BORDES NÍTITOS --- */
+  .gooey-container {
+    background: white;
+    filter: contrast(35) brightness(1.1); /* Contraste alto para marcar bordes */
+    transform: translateZ(0);
   }
 
-  .animate-marquee {
-    display: flex;
-    width: fit-content;
-    animation: marquee 40s linear infinite;
+  .grumo {
+    position: absolute;
+    filter: blur(28px); /* Desenfoque medio para unión viscosa */
+    border-radius: 50%;
+    will-change: transform, top, left;
+    mix-blend-mode: multiply; /* Fusión de colores sutil */
   }
-  .animate-marquee:hover { animation-play-state: paused; }
 
-  /* --- CANVAS TIPOGRÁFICO (HERO) --- */
-  .canvas-container {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-  }
-  .canvas {
-      font-size: var(--zoom); 
-      transform: rotate(-2deg);
-      display: inline-block;
-      line-height: 0.82;
-      padding: 20px;
-  }
+  /* --- TIPOGRAFÍA CANVAS --- */
+  .canvas-container { width: 100%; display: flex; justify-content: center; }
+  .canvas { font-size: var(--zoom); transform: rotate(-2deg); line-height: 0.82; padding: 20px; }
   .line { display: flex; align-items: center; white-space: nowrap; }
-  .quote { font-family: var(--font-main); font-weight: 900; color: var(--purple); font-size: 1.1em; line-height: 0; margin: 0 0.1em; }
-  .light { font-family: var(--font-main); font-weight: 300; font-size: 0.65em; color: #000; letter-spacing: -0.02em; }
-  .bold { font-family: var(--font-main); font-weight: 900; font-size: 1.2em; color: #000; letter-spacing: -0.05em; text-transform: lowercase; }
-  .indent { margin-left: 1.4em; margin-top: -0.05em; }
-  .last-row { margin-top: -0.1em; }
+  .quote { font-weight: 900; color: var(--purple-main); font-size: 1.1em; }
+  .light { font-weight: 300; font-size: 0.65em; letter-spacing: -0.02em; }
+  .bold { font-weight: 900; font-size: 1.2em; text-transform: lowercase; letter-spacing: -0.05em; }
+  .indent { margin-left: 1.4em; }
 
-  /* --- ELEMENTOS DE SERVICIOS --- */
+  /* --- BOTONES Y SLIDER --- */
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .animate-marquee { animation: marquee 50s linear infinite; }
   .custom-skew { display: inline-block; transform: skewX(-6deg); }
-  
-  .btn-conoce-mas {
-    display: flex; align-items: center; background-color: #f3f4f6; border-radius: 9999px;
-    overflow: hidden; transition: all 0.3s ease; width: fit-content;
-  }
-  .btn-conoce-mas:hover { transform: translateY(-3px); background-color: #e5e7eb; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); }
-  
-  .plus-box {
-    background-color: var(--purple); color: white; width: 50px; height: 50px;
-    display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: 900;
-  }
-  .btn-text { padding: 0 35px; color: #374151; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; }
+  .btn-conoce-mas { display: flex; align-items: center; background-color: #f3f4f6; border-radius: 9999px; overflow: hidden; transition: 0.3s; }
+  .btn-conoce-mas:hover { transform: translateY(-3px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+  .plus-box { background-color: var(--purple-main); color: white; width: 50px; height: 50px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: 900; }
+  .btn-text { padding: 0 35px; color: #374151; font-weight: 800; text-transform: uppercase; font-size: 0.85rem; }
 
-  /* --- RESPONSIVE BREAKPOINTS --- */
+  /* Responsive */
   @media (max-width: 1280px) { :root { --zoom: 4.8rem; } }
-  @media (max-width: 1024px) { 
-    :root { --zoom: 4.2rem; }
-  }
-  @media (max-width: 768px) {
-      :root { --zoom: 3.5rem; }
-      .indent { margin-left: 1em; }
-  }
-  @media (max-width: 480px) {
-      :root { --zoom: 2.2rem; }
-      .indent { margin-left: 0.8em; }
-  }
+  @media (max-width: 768px) { :root { --zoom: 3.5rem; } .indent { margin-left: 1em; } }
+  @media (max-width: 480px) { :root { --zoom: 2.5rem; } }
 </style>
+<script>
+  // Paleta: Azul Agua, Púrpura y Morados
+  const colors = ['#00e5ff', '#7e22ce', '#4c1d95', '#22d3ee', '#a855f7', '#6366f1'];
+  const numGrumos = 30; 
+  const container = document.getElementById('lava-container');
+
+  // SOLUCIÓN AL ERROR: Definimos que min y max son de tipo 'number'
+  const random = (min: number, max: number) => Math.random() * (max - min) + min;
+
+  function crearGrumos() {
+    if (!container) return;
+    for (let i = 0; i < numGrumos; i++) {
+      const grumo = document.createElement('div');
+      grumo.classList.add('grumo');
+      const size = random(300, 650); 
+      grumo.style.width = `${size}px`;
+      grumo.style.height = `${size}px`;
+      grumo.style.background = colors[Math.floor(Math.random() * colors.length)];
+      
+      const edge = Math.floor(Math.random() * 4);
+      if(edge === 0) { grumo.style.left = '-40%'; grumo.style.top = `${random(-10, 110)}%`; }
+      else if(edge === 1) { grumo.style.left = '140%'; grumo.style.top = `${random(-10, 110)}%`; }
+      else if(edge === 2) { grumo.style.top = '-40%'; grumo.style.left = `${random(-10, 110)}%`; }
+      else { grumo.style.top = '140%'; grumo.style.left = `${random(-10, 110)}%`; }
+
+      container.appendChild(grumo);
+      // @ts-ignore - Ignoramos el chequeo de tipos para el elemento dinámico
+      setTimeout(() => animarGrumo(grumo, true), i * 50);
+    }
+  }
+
+  // SOLUCIÓN AL ERROR: Definimos el tipo del grumo como HTMLElement
+  function animarGrumo(grumo: HTMLElement, esInicio: boolean = false) {
+    const targetX = random(-20, 120);
+    const targetY = random(-20, 120);
+    const duration = esInicio ? random(1.5, 3) : random(5, 10);
+
+    grumo.animate([
+      { left: grumo.style.left, top: grumo.style.top },
+      { left: `${targetX}%`, top: `${targetY}%` }
+    ], {
+      duration: duration * 1000,
+      easing: 'ease-in-out',
+      fill: 'forwards'
+    }).onfinish = () => {
+      grumo.style.left = `${targetX}%`;
+      grumo.style.top = `${targetY}%`;
+      animarGrumo(grumo);
+    };
+  }
+
+  window.addEventListener('load', crearGrumos);
+  
+
+  window.addEventListener('load', () => {
+    // 1. Ejecutamos la creación de la lava
+    crearGrumos();
+
+    // 2. Esperamos un pequeño instante para que la lava haga su entrada rápida
+    // y luego quitamos el loader
+    const loader = document.getElementById('loader');
+    if (loader) {
+      setTimeout(() => {
+        loader.classList.add('loader-hidden');
+      }, 800); // 800ms es el tiempo ideal para que no sea molesto pero cubra el "parpadeo"
+    }
+  });
+
+  const loader = document.getElementById('loader');
+if (loader) {
+  setTimeout(() => {
+    loader.classList.add('loader-hidden');
+    // Esto lo borra del mapa 1 segundo después de que se vuelva invisible
+    setTimeout(() => loader.remove(), 1000); 
+  }, 800);
+}
+</script>
